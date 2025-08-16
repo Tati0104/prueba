@@ -1,0 +1,288 @@
+# Guía de Pruebas en Postman
+
+## Configuración Inicial
+
+### 1. Configurar Variables de Entorno
+En Postman, crea un entorno llamado "Tienda Seguridad":
+- **Variable**: `base_url`
+- **Valor**: `http://localhost:8080`
+
+### 2. Headers Globales
+Para todas las peticiones POST, PUT, PATCH:
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+---
+
+## 📁 CATEGORÍAS
+
+### 1. Crear Nueva Categoría
+- **Método**: `POST`
+- **URL**: `{{base_url}}/api/categorias`
+- **Body (JSON)**:
+```json
+{
+    "nombre": "Sistemas de Alarma",
+    "descripcion": "Equipos y dispositivos para sistemas de seguridad con alarmas"
+}
+```
+
+### 2. Obtener Todas las Categorías
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/categorias`
+
+### 3. Obtener Categorías Activas
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/categorias/activas`
+
+### 4. Obtener Categoría por ID
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/categorias/1`
+
+### 5. Buscar Categoría por Nombre
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/categorias/buscar?nombre=alarma`
+
+### 6. Actualizar Categoría
+- **Método**: `PUT`
+- **URL**: `{{base_url}}/api/categorias/1`
+- **Body (JSON)**:
+```json
+{
+    "nombre": "Sistemas de Alarma Avanzados",
+    "descripcion": "Equipos y dispositivos avanzados para sistemas de seguridad",
+    "activo": true
+}
+```
+
+### 7. Eliminar Categoría (Lógicamente)
+- **Método**: `DELETE`
+- **URL**: `{{base_url}}/api/categorias/1`
+
+---
+
+## 🛍️ PRODUCTOS
+
+### 1. Crear Nuevo Producto
+- **Método**: `POST`
+- **URL**: `{{base_url}}/api/productos`
+- **Body (JSON)**:
+```json
+{
+    "nombre": "Panel de Alarma Central",
+    "descripcion": "Panel central para control de sistema de alarma residencial",
+    "precio": 150.00,
+    "stock": 25,
+    "categoriaId": 1,
+    "marca": "DSC",
+    "modelo": "PC1832"
+}
+```
+
+### 2. Obtener Todos los Productos
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/productos`
+
+### 3. Obtener Productos Activos
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/productos/activos`
+
+### 4. Obtener Productos Disponibles (stock > 0)
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/productos/disponibles`
+
+### 5. Obtener Producto por ID
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/productos/1`
+
+### 6. Obtener Productos por Categoría
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/productos/categoria/1`
+
+### 7. Buscar Productos por Nombre
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/productos/buscar?nombre=panel`
+
+### 8. Buscar Productos por Marca
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/productos/marca/DSC`
+
+### 9. Productos con Stock Bajo
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/productos/stock-bajo?minimo=10`
+
+### 10. Buscar por Rango de Precio
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/productos/precio?min=50.00&max=200.00`
+
+### 11. Actualizar Producto
+- **Método**: `PUT`
+- **URL**: `{{base_url}}/api/productos/1`
+- **Body (JSON)**:
+```json
+{
+    "nombre": "Panel de Alarma Central Pro",
+    "descripcion": "Panel central avanzado para control de sistema de alarma",
+    "precio": 180.00,
+    "stock": 20,
+    "categoriaId": 1,
+    "marca": "DSC",
+    "modelo": "PC1832-PRO",
+    "activo": true
+}
+```
+
+### 12. Actualizar Solo Stock
+- **Método**: `PATCH`
+- **URL**: `{{base_url}}/api/productos/1/stock`
+- **Body (JSON)**:
+```json
+{
+    "nuevoStock": 15
+}
+```
+
+---
+
+## 💰 VENTAS
+
+### 1. Crear Venta Simple
+- **Método**: `POST`
+- **URL**: `{{base_url}}/api/ventas`
+- **Body (JSON)**:
+```json
+{
+    "clienteNombre": "Juan Pérez",
+    "clienteEmail": "juan.perez@email.com",
+    "clienteTelefono": "3001234567",
+    "total": 350.00
+}
+```
+
+### 2. Crear Venta Completa (con detalles)
+- **Método**: `POST`
+- **URL**: `{{base_url}}/api/ventas/completa`
+- **Body (JSON)**:
+```json
+{
+    "venta": {
+        "clienteNombre": "María García",
+        "clienteEmail": "maria.garcia@email.com",
+        "clienteTelefono": "3009876543",
+        "total": 0.00
+    },
+    "detalles": [
+        {
+            "productoId": 1,
+            "cantidad": 2,
+            "precioUnitario": 150.00,
+            "subtotal": 300.00
+        },
+        {
+            "productoId": 2,
+            "cantidad": 1,
+            "precioUnitario": 35.00,
+            "subtotal": 35.00
+        }
+    ]
+}
+```
+
+### 3. Obtener Todas las Ventas
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/ventas`
+
+### 4. Obtener Venta por ID
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/ventas/1`
+
+### 5. Obtener Detalles de Venta
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/ventas/1/detalles`
+
+### 6. Buscar Ventas por Cliente
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/ventas/cliente?nombre=juan`
+
+### 7. Obtener Ventas por Estado
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/ventas/estado/PENDIENTE`
+
+### 8. Obtener Ventas del Día
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/ventas/hoy`
+
+### 9. Obtener Últimas Ventas
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/ventas/ultimas?limite=5`
+
+### 10. Cambiar Estado de Venta
+- **Método**: `PATCH`
+- **URL**: `{{base_url}}/api/ventas/1/estado`
+- **Body (JSON)**:
+```json
+{
+    "nuevoEstado": "COMPLETADA"
+}
+```
+
+### 11. Total por Estado
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/ventas/estadisticas/total-estado/COMPLETADA`
+
+### 12. Total del Mes Actual
+- **Método**: `GET`
+- **URL**: `{{base_url}}/api/ventas/estadisticas/total-mes`
+
+---
+
+## 🧪 Secuencia de Pruebas Recomendada
+
+### 1. **Configuración Inicial**
+1. Ejecutar el script SQL en MySQL/XAMPP
+2. Iniciar la aplicación Spring Boot
+3. Verificar que el servidor esté corriendo en el puerto 8080
+
+### 2. **Pruebas Básicas**
+1. **Categorías**: Crear → Obtener todas → Obtener por ID
+2. **Productos**: Crear → Obtener todos → Buscar por nombre
+3. **Ventas**: Crear simple → Obtener todas
+
+### 3. **Pruebas Avanzadas**
+1. **Relaciones**: Crear productos en diferentes categorías
+2. **Búsquedas**: Probar filtros por precio, marca, stock
+3. **Ventas completas**: Crear ventas con múltiples productos
+4. **Estados**: Cambiar estados de ventas
+5. **Estadísticas**: Probar endpoints de totales
+
+### 4. **Pruebas de Validación**
+1. Intentar crear categorías con nombres duplicados
+2. Crear productos con categorías inexistentes
+3. Ventas sin detalles
+4. Actualizar stock con valores negativos
+
+---
+
+## 💡 Consejos para las Pruebas
+
+### Headers Importantes
+- Siempre incluir `Content-Type: application/json` en POST/PUT/PATCH
+- Usar `Accept: application/json` para respuestas consistentes
+
+### Manejo de Errores
+- Código 200: Éxito
+- Código 201: Creado exitosamente
+- Código 400: Error de validación
+- Código 404: No encontrado
+
+### Estados de Venta Válidos
+- `PENDIENTE`
+- `COMPLETADA` 
+- `CANCELADA`
+
+### Validaciones a Probar
+- Nombres vacíos o muy largos
+- Precios negativos o con más decimales
+- Stock negativo
+- Emails con formato inválido
+- Categorías inexistentes en productos
